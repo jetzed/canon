@@ -1,0 +1,27 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "canon",
+  "displayName": "Canon",
+  "version": "0.1.0",
+  "description": "Jetzed canonical agent skills for auditing, standardizing, and maintaining engineering-grade repositories.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Audit and standardize this repository to current engineering standards",
+    "Review whether our repository standards and decision records are still current",
+    "Check our repository for missing CI, security, and hygiene gates"
+  ],
+  "author": {
+    "name": "Jetzed",
+    "url": "https://jetzed.com"
+  },
+  "homepage": "https://jetzed.com",
+  "repository": "https://github.com/jetzed/canon",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "engineering-standards",
+    "repository-setup",
+    "governance",
+    "jetzed"
+  ]
+}
