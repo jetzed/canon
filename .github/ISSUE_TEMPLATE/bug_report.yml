@@ -1,0 +1,30 @@
+name: Bug Report
+description: Report a defect in a Canon skill, manifest, or validation gate.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thank you for reporting an issue with Jetzed Canon. Please include exact details so we can reproduce and verify the fix.
+  - type: input
+    id: platform
+    attributes:
+      label: Affected Agent / Client / OS
+      description: Which AI agent, CLI, or OS experienced the issue?
+      placeholder: "e.g., Antigravity CLI v1.x / Claude Code / Cursor / Windows 11"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Describe the defect clearly, including exact error output without any secrets.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Exact commands, manifest paths, or skill triggers used.
+    validations:
+      required: true
