@@ -1,0 +1,38 @@
+# OS artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.swo
+*~
+
+# Python environments and caches
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.rumdl_cache/
+.coverage
+coverage.xml
+htmlcov/
+
+# Node / JS tooling
+node_modules/
+.pnpm-store/
+
+# Build and release staging
+dist/
+build/
+*.tar.gz
+*.zip
+
+# Local temporary and environment files
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tmp

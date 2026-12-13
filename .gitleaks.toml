@@ -1,0 +1,11 @@
+title = "Canon gitleaks configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Allow verified documentation placeholders and test fixtures"
+paths = [
+  '''^\.venv/''',
+  '''^schemas/vendor/''',
+]
