@@ -1,0 +1,92 @@
+[project]
+name = "canon-tooling"
+version = "0.1.0"
+description = "Validation, packaging, and governance tooling for the Jetzed Canon plugin repository."
+readme = "README.md"
+requires-python = ">=3.12"
+license = "Apache-2.0"
+authors = [
+  { name = "Jetzed" },
+]
+dependencies = []
+
+[build-system]
+requires = ["setuptools>=75.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = []
+py-modules = []
+
+[project.optional-dependencies]
+dev = [
+  "check-jsonschema==0.40.0",
+  "defusedxml==0.7.1",
+  "jsonschema==4.26.0",
+  "lefthook==2.2.4",
+  "mypy==2.4.1",
+  "pip-audit==2.10.1",
+  "pip-licenses==6.0.2",
+  "pytest==9.2.0",
+  "pytest-cov==7.1.0",
+  "pyyaml==6.0.4",
+  "ruff==0.17.6",
+  "rumdl==0.3.10",
+  "skills-ref @ git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref",
+  "types-PyYAML==6.0.12.20261122",
+  "types-defusedxml==0.7.0.20260504",
+  "types-jsonschema==4.26.0.20261006",
+  "zizmor==1.33.1",
+]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+src = ["scripts", "tests"]
+
+[tool.ruff.format]
+line-ending = "lf"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "B", "UP", "S", "SIM", "RUF", "PT"]
+ignore = ["S603"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = ["S101"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_unreachable = true
+warn_unused_configs = true
+files = ["scripts", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["skills_ref.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = ["-ra", "--strict-markers", "--strict-config"]
+
+[tool.coverage.run]
+source = ["scripts"]
+branch = true
+data_file = ".pytest_cache/.coverage"
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+skip_covered = false
+
+[tool.rumdl]
+cache = false
+editorconfig = true
+line_length = 120
+exclude = [".venv", "dist", "build", "schemas"]
+
+[tool.rumdl.MD013]
+code-blocks = false
+line-length = 120
+ignore-link-urls = true
+
