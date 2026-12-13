@@ -1,0 +1,16 @@
+{
+  "name": "jetzed-canon",
+  "owner": {
+    "name": "Jetzed"
+  },
+  "metadata": {
+    "description": "Jetzed official plugin marketplace for Canon agent skills."
+  },
+  "plugins": [
+    {
+      "name": "canon",
+      "source": "./",
+      "description": "Jetzed canonical agent skills for auditing, standardizing, and maintaining engineering-grade repositories."
+    }
+  ]
+}

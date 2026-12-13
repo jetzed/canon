@@ -1,0 +1,42 @@
+{
+  "name": "canon",
+  "version": "0.1.0",
+  "description": "Jetzed canonical agent skills for auditing, standardizing, and maintaining engineering-grade repositories.",
+  "skills": "./skills/",
+  "author": {
+    "name": "Jetzed",
+    "url": "https://jetzed.com"
+  },
+  "homepage": "https://jetzed.com",
+  "repository": "https://github.com/jetzed/canon",
+  "license": "Apache-2.0",
+  "keywords": [
+    "agent-skills",
+    "engineering-standards",
+    "repository-setup",
+    "governance",
+    "jetzed"
+  ],
+  "interface": {
+    "displayName": "Canon",
+    "shortDescription": "Jetzed canonical agent skills",
+    "longDescription": "Canon is Jetzed's canonical agent skills bundle for auditing, standardizing, and maintaining engineering-grade repositories across AI coding agents.",
+    "developerName": "Jetzed",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://jetzed.com",
+    "defaultPrompt": [
+      "Audit and standardize this repository to current engineering standards",
+      "Review whether our repository standards and decision records are still current",
+      "Check our repository for missing CI, security, and hygiene gates"
+    ],
+    "brandColor": "#0284C7",
+    "composerIcon": "./assets/logo.svg",
+    "logo": "./assets/logo.svg",
+    "screenshots": []
+  }
+}
