@@ -15,7 +15,7 @@ idna==3.22
 iniconfig==2.3.1
 jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
-lefthook==2.2.4
+lefthook==2.3.1
 librt==0.17.0
 license-expression==30.4.4
 markdown-it-py==4.3.0
@@ -47,7 +47,7 @@ rich==15.0.0
 rpds-py==2026.9.1
 ruamel.yaml==0.19.1
 ruff==0.17.6
-rumdl==0.3.10
+rumdl==0.3.11
 skills-ref @ git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref
 sortedcontainers==2.4.0
 strictyaml==1.7.3
