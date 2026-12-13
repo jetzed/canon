@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <rect x="48" y="48" width="416" height="416" rx="112" fill="#18181B" stroke="#2A2A2E" stroke-width="3"/>
+  <g transform="rotate(-8 256 256)">
+    <!-- Closed Book Base & Spine Wrap -->
+    <path d="M 164 114 L 352 114 Q 374 114 374 136 L 374 342 L 362 342 L 362 384 L 374 384 L 374 396 L 168 396 C 148 396 138 384 138 366 L 138 140 C 138 122 148 114 164 114 Z" fill="#27272A" stroke="#F8FAFC" stroke-width="12" stroke-linejoin="round"/>
+    <!-- Visible Paper Edge at Bottom -->
+    <path d="M 164 342 L 362 342 L 362 384 L 168 384 C 154 384 150 374 150 363 C 150 352 154 342 164 342 Z" fill="#E2E8F0"/>
+    <line x1="168" y1="363" x2="362" y2="363" stroke="#94A3B8" stroke-width="6" stroke-linecap="round"/>
+    <!-- Clean Front Cover -->
+    <path d="M 164 114 L 352 114 Q 374 114 374 136 L 374 326 Q 374 342 356 342 L 164 342 C 148 342 138 350 138 362 L 138 140 C 138 122 148 114 164 114 Z" fill="#27272A" stroke="#F8FAFC" stroke-width="12" stroke-linejoin="round"/>
+    <!-- Centered Shield Emblem -->
+    <path d="M 256 162 L 306 178 L 306 225 C 306 261 280 284 256 298 C 232 284 206 261 206 225 L 206 178 Z" fill="#38BDF8"/>
+    <path d="M 256 162 L 306 178 L 306 225 C 306 261 280 284 256 298 Z" fill="#0284C7"/>
+    <path d="M 256 162 L 306 178 L 306 225 C 306 261 280 284 256 298 C 232 284 206 261 206 225 L 206 178 Z" stroke="#F8FAFC" stroke-width="10" stroke-linejoin="round"/>
+  </g>
+</svg>
