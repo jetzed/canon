@@ -1,0 +1,19 @@
+name: Improvement or Skill Proposal
+description: Propose a new skill, platform manifest update, or standards enhancement.
+title: "[Proposal]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: What capability or standard improvement are you proposing?
+    validations:
+      required: true
+  - type: textarea
+    id: motivation
+    attributes:
+      label: Motivation and official upstream reference
+      description: Link to official upstream documentation or specifications supporting the proposal.
+    validations:
+      required: true

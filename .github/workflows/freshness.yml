@@ -1,0 +1,53 @@
+name: Freshness
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch: {}
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}
+  cancel-in-progress: true
+
+jobs:
+  audit-drift:
+    name: Vulnerability, Link & Workflow Drift Audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+
+      - name: Install pinned dev dependencies
+        run: python -m pip install --no-deps -r requirements-dev.txt
+
+      - name: Audit Python dependencies for known vulnerabilities
+        run: python -m pip_audit -r requirements-dev.txt
+
+      - name: Audit GitHub Actions workflows (online)
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          strict-collection: true
+          online-audits: true
+          persona: pedantic
+          advanced-security: false
+          annotations: true
+
+      - name: Check external documentation links
+        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        with:
+          args: --no-progress --exclude '^https://github\.com/jetzed/canon' './**/*.md' './**/*.json'
+          fail: true

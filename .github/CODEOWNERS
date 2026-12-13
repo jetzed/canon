@@ -1,0 +1,21 @@
+# Default repository ownership belongs to the Jetzed maintainers team.
+* @jetzed/maintainers
+
+# Explicit control-plane ownership
+/AGENTS.md @jetzed/maintainers
+/LICENSE @jetzed/maintainers
+/NOTICE @jetzed/maintainers
+/Makefile @jetzed/maintainers
+/pyproject.toml @jetzed/maintainers
+/requirements-dev.txt @jetzed/maintainers
+/lefthook.yml @jetzed/maintainers
+/plugin.json @jetzed/maintainers
+/gemini-extension.json @jetzed/maintainers
+/.antigravity-plugin/ @jetzed/maintainers
+/.claude-plugin/ @jetzed/maintainers
+/.cursor-plugin/ @jetzed/maintainers
+/.codex-plugin/ @jetzed/maintainers
+/.github/ @jetzed/maintainers
+/docs/decisions/ @jetzed/maintainers
+/schemas/ @jetzed/maintainers
+/scripts/ @jetzed/maintainers

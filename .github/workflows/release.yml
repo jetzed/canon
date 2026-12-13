@@ -1,0 +1,95 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions: {}
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Verify, Package & Publish Release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write # Create GitHub Release and attach verified archives
+      id-token: write # Mint OIDC token for build provenance attestation
+      attestations: write # Publish artifact build provenance attestation
+    steps:
+      - name: Checkout tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version-file: .python-version
+
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          curl -fsSL -o /tmp/gitleaks.tar.gz "https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz"
+          echo "551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb  /tmp/gitleaks.tar.gz" | sha256sum -c -
+          mkdir -p "$HOME/.local/bin"
+          tar -xzf /tmp/gitleaks.tar.gz -C "$HOME/.local/bin" gitleaks
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Install pinned dev dependencies
+        run: python -m pip install --no-deps -r requirements-dev.txt
+
+      - name: Verify release tag and extract changelog notes
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: python scripts/canon_tasks.py verify-release "$TAG_NAME" --notes-out dist/RELEASE_NOTES.md
+
+      - name: Run full verification gate
+        run: make check
+
+      - name: Build and audit release archives
+        run: make package
+
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: |
+            dist/canon-*.tar.gz
+            dist/canon-*.zip
+
+      - name: Resolve SBOM path
+        id: sbom
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          version="${TAG_NAME#v}"
+          echo "path=dist/canon-${version}.spdx.json" >> "$GITHUB_OUTPUT"
+
+      - name: Attest SPDX SBOM
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            dist/canon-*.tar.gz
+            dist/canon-*.zip
+          sbom-path: ${{ steps.sbom.outputs.path }}
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          gh release create "$TAG_NAME" \
+            dist/canon-*.tar.gz \
+            dist/canon-*.zip \
+            dist/canon-*.spdx.json \
+            dist/SHA256SUMS.txt \
+            --verify-tag \
+            --title "$TAG_NAME" \
+            --notes-file dist/RELEASE_NOTES.md
