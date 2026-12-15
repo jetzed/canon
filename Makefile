@@ -10,7 +10,7 @@ else
   PYTHON := python
 endif
 
-.PHONY: help setup hooks check check-ci lint typecheck test security package
+.PHONY: help setup hooks check check-ci schema-freshness lint typecheck test security package
 
 help: ## Show available repository targets
 	@$(PYTHON) scripts/canon_tasks.py help
@@ -28,6 +28,9 @@ check: ## Run the full local and CI verification gate
 
 check-ci: ## Run full verification gate plus CI-only workflow and supply-chain checks
 	@$(PYTHON) scripts/canon_tasks.py check-ci
+
+schema-freshness: ## Compare vendored schemas and the Codex manifest online
+	@$(PYTHON) scripts/canon_tasks.py schema-freshness
 
 lint: ## Run formatting, lint, schema, skill, asset, and boundary checks
 	@$(PYTHON) scripts/canon_tasks.py lint

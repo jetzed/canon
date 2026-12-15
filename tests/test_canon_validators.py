@@ -33,6 +33,7 @@ def _copy_minimal_repo(tmp_path: Path) -> Path:
         "docs",
         "schemas",
         "skills",
+        ".agents/plugins",
         ".antigravity-plugin",
         ".claude-plugin",
         ".codex-plugin",
@@ -176,6 +177,36 @@ def test_manifests_reject_codex_length_limit_and_missing_logo(tmp_path: Path) ->
     assert "does not exist" in joined
 
 
+def test_codex_marketplace_requires_one_local_root_plugin(tmp_path: Path) -> None:
+    """A second entry, non-root source, policy change, or separate version must fail."""
+    repo = _copy_minimal_repo(tmp_path)
+    catalog = repo / ".agents/plugins/marketplace.json"
+    data = json.loads(catalog.read_text(encoding="utf-8"))
+    plugin = data["plugins"][0]
+    plugin["source"]["path"] = "./other"
+    plugin["policy"]["installation"] = "INSTALLED_BY_DEFAULT"
+    plugin["version"] = "9.9.9"
+    data["plugins"].append(plugin)
+    catalog.write_bytes((json.dumps(data) + "\n").encode("utf-8"))
+
+    errors = "\n".join(validate_manifests(repo))
+    assert ".agents/plugins/marketplace.json: schema violation at 'plugins'" in errors
+    assert "plugins/0/source" in errors
+    assert "plugins/0/policy" in errors
+    assert "Additional properties are not allowed ('version'" in errors
+
+
+def test_codex_marketplace_is_the_only_allowed_agents_file(tmp_path: Path) -> None:
+    """Do not allow extra agent configuration in the repository or the package."""
+    repo = _copy_minimal_repo(tmp_path)
+    stray = ".agents/plugins/other.json"
+    (repo / stray).write_bytes(b"{}\n")
+    assert any(stray in error for error in validate_boundaries(repo))
+    errors = audit_archive_names([stray])
+    assert "Archive contains unexpected .agents entry: " + stray in errors
+    assert "Archive missing required file: .agents/plugins/marketplace.json" in errors
+
+
 def test_svg_validator_rejects_script_and_non_square_viewbox(tmp_path: Path) -> None:
     """SVG validator blocks script tags, event handlers, external links, and non-square boxes."""
     assets = tmp_path / "assets"
@@ -233,8 +264,11 @@ def test_audit_remote_urls_detects_embedded_token() -> None:
 def test_bump_version_and_package_audit(tmp_path: Path) -> None:
     """Version bump syncs all manifests and package builder audits clean archives."""
     repo = _copy_minimal_repo(tmp_path)
+    catalog = ".agents/plugins/marketplace.json"
+    original_catalog = (repo / catalog).read_bytes()
     bump_version(repo, "0.2.0")
     assert validate_manifests(repo) == []
+    assert (repo / catalog).read_bytes() == original_catalog
 
     tgz, zp, sbom, sums = build_and_audit_package(repo, repo / "dist")
     assert tgz.is_file()
@@ -244,9 +278,11 @@ def test_bump_version_and_package_audit(tmp_path: Path) -> None:
     sbom_doc = json.loads(sbom.read_text(encoding="utf-8"))
     assert sbom_doc["spdxVersion"] == "SPDX-2.3"
     assert sbom_doc["packages"][0]["versionInfo"] == "0.2.0"
+    assert catalog in {entry["fileName"] for entry in sbom_doc["files"]}
     with tarfile.open(tgz, "r:gz") as tf:
         names = [m.name.removeprefix("canon-0.2.0/") for m in tf.getmembers()]
     assert audit_archive_names(names) == []
+    assert catalog in names
     assert any(n.startswith("skills/warden/SKILL.md") for n in names)
     assert not any(n.startswith("tests/") for n in names)
 

@@ -296,6 +296,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("security")
     sub.add_parser("check")
     sub.add_parser("check-ci")
+    sub.add_parser("schema-freshness")
     bump_p = sub.add_parser("bump-version")
     bump_p.add_argument("version")
     pkg_p = sub.add_parser("package")
@@ -312,6 +313,7 @@ def main(argv: list[str] | None = None) -> int:
             "  setup          Install pinned dev tools and git hooks\n"
             "  check          Run full verification gate (lint, typecheck, test, security)\n"
             "  check-ci       Run full verification gate plus pip-audit and actionlint\n"
+            "  schema-freshness  Compare vendored schemas and the Codex manifest online\n"
             "  lint           Run hygiene, schemas, skills, assets, boundaries, ruff, rumdl\n"
             "  typecheck      Run strict mypy type checking\n"
             "  test           Run pytest suite with >=85% branch coverage gate\n"
@@ -370,6 +372,12 @@ def main(argv: list[str] | None = None) -> int:
         _run_typecheck()
         _run_tests()
         _run_security(require_ci_tools=True)
+        return 0
+
+    if args.command == "schema-freshness":
+        from scripts.schema_freshness import check_schema_freshness
+
+        _run_validator("Checking upstream schema content", check_schema_freshness(ROOT))
         return 0
 
     if args.command == "bump-version":

@@ -24,7 +24,10 @@ This file stands alone; verify rules mechanically rather than guessing.
 - `assets/logo.svg`: Shared 1:1 square SVG icon (no `<script>`, event attrs, or external URLs).
 - Platform manifests at root: `plugin.json` (Agent Plugins 1.0), `.antigravity-plugin/plugin.json`
   (takes precedence over root `plugin.json` in Antigravity), `.claude-plugin/`, `.cursor-plugin/`,
-  `.codex-plugin/plugin.json`, `.github/plugin/marketplace.json`, `gemini-extension.json`.
+  `.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`, `.github/plugin/marketplace.json`,
+  `gemini-extension.json`.
+- The Codex catalog `jetzed-canon` points to `./` and reads the version from the plugin manifest.
+  Keep `.agents/` limited to this catalog; never copy skills there (ADR-0007).
 - `schemas/vendor/`: Vendored official JSON schemas for offline validation.
 - `scripts/` & `tests/`: Tooling & tests (`ruff`, `mypy --strict`, `pytest --cov` >= 85%).
 - `docs/decisions/`: Sequential immutable MADR 4.0 decision records (`0000-...md`, `0001-...md`, ...)
@@ -62,8 +65,6 @@ This file stands alone; verify rules mechanically rather than guessing.
 ## 6. Recorded Exclusions & Non-Applicable Surfaces
 
 - **Retained skill:** `skills/clumsy/SKILL.md` is intentionally kept in `skills/` per maintainer decision.
-- **Deferred manifest:** `.agents/plugins/marketplace.json` is omitted until upstream `openai/codex#17066`
-  supports `"./"` local marketplace paths (see ADR-0002).
 - **Not applicable:** Containers, IaC, databases/migrations, remote deployment, and runtime `.env`
   configs (see ADR-0006). Do not add dead checks for these surfaces unless introduced deliberately.
 

@@ -15,6 +15,7 @@
 /.claude-plugin/ @jetzed/maintainers
 /.cursor-plugin/ @jetzed/maintainers
 /.codex-plugin/ @jetzed/maintainers
+/.agents/plugins/ @jetzed/maintainers
 /.github/ @jetzed/maintainers
 /docs/decisions/ @jetzed/maintainers
 /schemas/ @jetzed/maintainers
