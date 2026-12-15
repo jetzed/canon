@@ -46,8 +46,17 @@ jobs:
           advanced-security: false
           annotations: true
 
+      - name: Compare vendored schemas and Codex manifest with upstream
+        if: ${{ !cancelled() }}
+        run: python scripts/canon_tasks.py schema-freshness
+
       - name: Check external documentation links
+        if: ${{ !cancelled() }}
         uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
-          args: --no-progress --exclude '^https://github\.com/jetzed/canon' './**/*.md' './**/*.json'
+          # SchemaStore still cites the removed plugin-creator sample. See ADR-0008.
+          args: >-
+            --no-progress --exclude '^https://github\.com/jetzed/canon'
+            --remap '^https://github\.com/openai/codex/blob/main/codex-rs/skills/src/assets/samples/plugin-creator/scripts/validate_plugin\.py$ https://developers.openai.com/plugins/build/plugins'
+            './**/*.md' './**/*.json'
           fail: true

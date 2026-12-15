@@ -16,14 +16,15 @@ canon/
 ├── .antigravity-plugin/        # Antigravity native manifest (precedence over root plugin.json)
 ├── .claude-plugin/             # Claude Code plugin & marketplace manifests
 ├── .cursor-plugin/             # Cursor plugin & marketplace manifests
-├── .codex-plugin/              # OpenAI Codex plugin manifest
+├── .codex-plugin/              # OpenAI Codex compatibility manifest
+├── .agents/plugins/            # Native Codex marketplace catalog for the root plugin
 ├── .github/
 │   ├── plugin/marketplace.json # GitHub Copilot / VS Code marketplace catalog
 │   ├── workflows/              # CI, Release, and Freshness workflows
 │   ├── ISSUE_TEMPLATE/         # Modern YAML issue forms
 │   ├── CODEOWNERS              # @jetzed/maintainers code ownership
 │   └── dependabot.yml          # Weekly dependency updates
-├── plugin.json                 # Agent Plugins 1.0 root manifest (VS Code / Copilot)
+├── plugin.json                 # Agent Plugins 1.0 root manifest (VS Code / Copilot / Codex)
 ├── gemini-extension.json       # Gemini CLI extension manifest
 ├── schemas/vendor/             # Vendored official JSON schemas for offline validation
 ├── scripts/                    # Single task entry point and validation modules
@@ -44,15 +45,20 @@ canon/
 
 | Manifest | Target Ecosystem | Governing Schema / Spec |
 | --- | --- | --- |
-| `plugin.json` | Agent Plugins 1.0 (VS Code / Copilot) | `schemas/vendor/agent-plugins-1.0.0.schema.json` |
+| `plugin.json` | Agent Plugins 1.0 (VS Code / Copilot / Codex) | `schemas/vendor/agent-plugins-1.0.0.schema.json` |
 | `.antigravity-plugin/plugin.json` | Google Antigravity | `schemas/vendor/antigravity-plugin.schema.json` |
 | `.claude-plugin/plugin.json` | Claude Code | `schemas/vendor/claude-code-plugin-manifest.json` |
 | `.claude-plugin/marketplace.json` | Claude Code Marketplace | `schemas/vendor/claude-code-marketplace.json` |
 | `.cursor-plugin/plugin.json` | Cursor | `schemas/vendor/cursor-plugin.schema.json` |
 | `.cursor-plugin/marketplace.json` | Cursor Marketplace | `schemas/vendor/cursor-marketplace.schema.json` |
 | `.codex-plugin/plugin.json` | OpenAI Codex | `schemas/vendor/codex-plugin-manifest.json` |
+| `.agents/plugins/marketplace.json` | Codex Marketplace | `CODEX_MARKETPLACE_SCHEMA` in `scripts/canon_validators.py` |
 | `.github/plugin/marketplace.json` | GitHub Copilot Marketplace | `COPILOT_MARKETPLACE_SCHEMA` in `scripts/canon_validators.py` |
 | `gemini-extension.json` | Gemini CLI | `GEMINI_EXTENSION_SCHEMA` in `scripts/canon_validators.py` |
+
+The [Codex marketplace](decisions/0007-codex-root-marketplace.md) lists `canon` at `./`.
+Codex reads the version and skills from the root package and uses `.codex-plugin/plugin.json`
+for presentation metadata because the root manifest has no `extensions.com.openai` entry.
 
 ## Architectural Boundaries and Enforcers
 
@@ -61,6 +67,7 @@ canon/
 | Canonical skill placement (`skills/<name>/SKILL.md` only) | `validate_skills` (`make check`) | Automated |
 | Valid Agent Skills frontmatter and internal links | `skills-ref` + `_validate_skill_links` (`make check`) | Automated |
 | Offline JSON Schema compliance & version parity | `validate_manifests` (`make check`) | Automated |
+| Upstream schema and Codex manifest changes | `make schema-freshness` (weekly, read-only) | Automated |
 | SVG XML safety, 1:1 viewBox, no active scripts | `validate_svg_assets` (`make check`) | Automated |
 | UTF-8 without BOM, LF endings, no secrets/symlinks | `check_hygiene` + `gitleaks` (`make check`, Lefthook, CI) | Automated |
 | Approved root layout, sequential ADRs, `AGENTS.md` bounds | `validate_boundaries` (`make check`) | Automated |

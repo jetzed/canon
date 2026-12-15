@@ -9,6 +9,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Native Codex marketplace for `canon@jetzed-canon`, with root-source validation and archive checks.
+- Weekly upstream content checks for all vendored schemas and the Codex manifest definition,
+  also available via `make schema-freshness`.
 - Apache-2.0 `LICENSE` and `NOTICE` attributing Jetzed (`https://jetzed.com`).
 - Cross-platform plugin and marketplace manifests (`plugin.json`, `.antigravity-plugin/plugin.json`,
   `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/plugin.json`, `.github/plugin/marketplace.json`,
@@ -22,3 +25,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with build provenance attestation, Dependabot updates, and weekly freshness audits.
 - Repository documentation (`README.md`, `CONTRIBUTING.md`, `SECURITY.md`, `AGENTS.md`,
   `docs/architecture.md`, `docs/runbooks.md`, and MADR 4.0 decision records under `docs/decisions/`).
+
+### Fixed
+
+- Check OpenAI's current plugin guide in place of the retired sample cited by SchemaStore,
+  without modifying the vendored Codex schema or accepting HTTP 404 responses.
+- Restore byte-for-byte parity with both Cursor schemas by dropping an extra trailing blank line.

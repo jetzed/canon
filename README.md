@@ -42,15 +42,25 @@ agy plugin install https://github.com/jetzed/canon
 gemini extensions install https://github.com/jetzed/canon
 ```
 
-### Cursor, VS Code / GitHub Copilot, and OpenAI Codex
+### OpenAI Codex
+
+From the root of a clean Canon checkout, register the local marketplace, install
+the plugin, and confirm that Codex lists it as installed:
+
+```bash
+codex plugin marketplace add .
+codex plugin add canon@jetzed-canon
+codex plugin list --marketplace jetzed-canon
+```
+
+The [Codex catalog](.agents/plugins/marketplace.json) points to the repository
+root. For just the skills, use the universal CLI above instead.
+
+### Cursor and VS Code / GitHub Copilot
 
 - **Cursor:** Discoverable via `.cursor-plugin/plugin.json` and `.cursor-plugin/marketplace.json`.
 - **VS Code / GitHub Copilot:** Discoverable via root `plugin.json` (Agent Plugins 1.0)
   and `.github/plugin/marketplace.json`.
-- **OpenAI Codex:** `.codex-plugin/plugin.json` is provided at the plugin root, and
-  skills install via `npx skills add jetzed/canon`. Repository-root
-  `.agents/plugins/marketplace.json` is intentionally deferred until upstream issue
-  `openai/codex#17066` permits `"./"` local marketplace sources.
 
 ## Local Verification and Development
 
@@ -65,6 +75,10 @@ To build and audit deterministic release archives under `dist/`:
 ```bash
 make package
 ```
+
+Run `make schema-freshness` to compare the vendored schemas and Codex manifest definition
+with their live sources. This read-only check runs weekly, not during `make check`.
+See the [upstream review runbook](docs/runbooks.md#4-handling-upstream-schema-or-ci-drift).
 
 ## License
 

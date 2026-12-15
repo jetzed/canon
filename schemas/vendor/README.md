@@ -11,5 +11,14 @@ without runtime network fetches.
 | `claude-code-plugin-manifest.json` | `https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/claude-code-plugin-manifest.json` | 2026-12-13 |
 | `claude-code-marketplace.json` | `https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/claude-code-marketplace.json` | 2026-12-13 |
 | `codex-plugin-manifest.json` | `https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/schemas/json/codex-plugin-manifest.json` | 2026-12-13 |
-| `cursor-plugin.schema.json` | `https://raw.githubusercontent.com/cursor/plugins/main/schemas/plugin.schema.json` | 2026-12-13 |
-| `cursor-marketplace.schema.json` | `https://raw.githubusercontent.com/cursor/plugins/main/schemas/marketplace.schema.json` | 2026-12-13 |
+| `cursor-plugin.schema.json` | `https://raw.githubusercontent.com/cursor/plugins/main/schemas/plugin.schema.json` | 2026-12-15 |
+| `cursor-marketplace.schema.json` | `https://raw.githubusercontent.com/cursor/plugins/main/schemas/marketplace.schema.json` | 2026-12-15 |
+
+This table is the source registry for `make schema-freshness`. Keep one row per JSON file.
+The online check compares the full response bytes, including provenance comments, and also
+monitors the Codex manifest definition independently of SchemaStore.
+
+SchemaStore's Codex schema still cites a [removed sample](https://github.com/openai/codex/pull/48604).
+The link checker uses the [current plugin guide](https://developers.openai.com/plugins/build/plugins)
+for that citation only. Remove the mapping when refreshing a corrected upstream copy
+([ADR-0008](../../docs/decisions/0008-schema-freshness.md)).

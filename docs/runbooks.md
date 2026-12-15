@@ -71,6 +71,23 @@ Before submitting any release to external marketplaces, verify `make check` and
 
 ## 4. Handling Upstream Schema or CI Drift
 
+Run `make schema-freshness` or `python scripts/canon_tasks.py schema-freshness`.
+The command never updates the checkout. A fetch error means the comparison could
+not run for that URL; check connectivity and redirects before changing a source.
+For a digest mismatch, diff the live response against the reviewed version. Even
+a whitespace-only change will trigger a review.
+
+- For schemas, use the [vendor registry](../schemas/vendor/README.md). Keep the
+  downloaded file verbatim and update its retrieval date. When SchemaStore replaces
+  the retired Codex sample URL, remove the exact Lychee remap and update its test to
+  reject any recurrence of the obsolete citation.
+- For Codex `manifest.rs`, compare the
+  [reviewed definition](https://github.com/openai/codex/blob/05de93520542d5d1a3f3af76ad446607a12d98fd/codex-rs/plugin/src/manifest.rs)
+  with [upstream](https://github.com/openai/codex/blob/main/codex-rs/plugin/src/manifest.rs).
+  Check the root and compatibility manifests and adjust validation before updating
+  the reviewed link and `CODEX_MANIFEST_SHA256` in `scripts/schema_freshness.py`.
+  A change on `main` is not necessarily released.
+
 When `.github/workflows/freshness.yml` or a scheduled standards review identifies an
 upstream schema update, dependency vulnerability, or deprecated GitHub Action:
 
@@ -79,4 +96,5 @@ upstream schema update, dependency vulnerability, or deprecated GitHub Action:
    pinned hashes/versions in `pyproject.toml`, `requirements-dev.txt`, and workflows.
 3. Record any architectural or tooling change in a new sequential ADR under
    `docs/decisions/` (superseding the prior ADR rather than editing it).
-4. Run `make check` and submit a PR for `@jetzed/maintainers` review.
+4. Run `make check`, `make schema-freshness` and, for distribution changes, `make package`.
+   Submit a PR for `@jetzed/maintainers` review and verify Freshness on the branch.

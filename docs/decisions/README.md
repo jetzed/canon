@@ -22,3 +22,5 @@
 - [0004: CI Hardening, Supply Chain Controls, and Tag-Triggered Release Model](0004-ci-supply-chain-and-release-model.md)
 - [0005: Cross-Tool Agent Instructions and Monthly Standards Review](0005-agent-instructions-and-standards-freshness.md)
 - [0006: Non-Applicable Runtime, Container, and Infrastructure Surfaces](0006-non-applicable-infrastructure-surfaces.md)
+- [0007: Native Codex Marketplace for the Root Plugin](0007-codex-root-marketplace.md)
+- [0008: Detect upstream schema changes independently of link checks](0008-schema-freshness.md)

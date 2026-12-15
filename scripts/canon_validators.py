@@ -37,6 +37,7 @@ EXPECTED_LICENSE = "Apache-2.0"
 EXPECTED_AUTHOR_NAME = "Jetzed"
 EXPECTED_HOMEPAGE = "https://jetzed.com"
 EXPECTED_REPOSITORY = "https://github.com/jetzed/canon"
+CODEX_MARKETPLACE = ".agents/plugins/marketplace.json"
 
 TEXT_EXTENSIONS = {
     ".editorconfig",
@@ -69,6 +70,7 @@ IGNORED_DIRS = {
 }
 
 ALLOWED_ROOT_ENTRIES = {
+    ".agents",
     ".antigravity-plugin",
     ".claude-plugin",
     ".codex-plugin",
@@ -127,6 +129,37 @@ GEMINI_EXTENSION_SCHEMA: dict[str, Any] = {
         "themes": {"type": "array", "items": {"type": "object"}},
         "plan": {"type": "object"},
         "migratedTo": {"type": "string"},
+    },
+}
+
+# Canon's single-plugin profile of the Codex marketplace format. The plugin
+# manifests own the version; the catalog only locates the package and sets policy.
+CODEX_MARKETPLACE_SCHEMA: dict[str, Any] = {
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "type": "object",
+    "required": ["name", "interface", "plugins"],
+    "additionalProperties": False,
+    "properties": {
+        "name": {"const": "jetzed-canon"},
+        "interface": {"const": {"displayName": "Jetzed Canon"}},
+        "plugins": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 1,
+            "items": {
+                "type": "object",
+                "required": ["name", "source", "policy", "category"],
+                "additionalProperties": False,
+                "properties": {
+                    "name": {"const": EXPECTED_PLUGIN_NAME},
+                    "source": {"const": {"source": "local", "path": "./"}},
+                    "policy": {
+                        "const": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"}
+                    },
+                    "category": {"const": "Developer Tools"},
+                },
+            },
+        },
     },
 }
 
@@ -197,6 +230,7 @@ DISTRIBUTABLE_PATHS = [
     ".claude-plugin",
     ".cursor-plugin",
     ".codex-plugin",
+    CODEX_MARKETPLACE,
     ".github/plugin",
     "assets",
     "skills",
@@ -382,6 +416,7 @@ def validate_manifests(root: Path) -> list[str]:
         (".cursor-plugin/plugin.json", "cursor-plugin.schema.json"),
         (".cursor-plugin/marketplace.json", "cursor-marketplace.schema.json"),
         (".codex-plugin/plugin.json", "codex-plugin-manifest.json"),
+        (CODEX_MARKETPLACE, CODEX_MARKETPLACE_SCHEMA),
         ("gemini-extension.json", GEMINI_EXTENSION_SCHEMA),
         (".github/plugin/marketplace.json", COPILOT_MARKETPLACE_SCHEMA),
     ]
@@ -600,6 +635,11 @@ def validate_boundaries(root: Path) -> list[str]:
             continue
         if child.name not in ALLOWED_ROOT_ENTRIES:
             errors.append(f"Unexpected root entry '{child.name}'; keep repository layout clean")
+
+    for path in sorted((root / ".agents").rglob("*")):
+        rel = path.relative_to(root).as_posix()
+        if rel not in {".agents/plugins", CODEX_MARKETPLACE}:
+            errors.append(f"Unexpected .agents entry '{rel}'; only {CODEX_MARKETPLACE} is allowed")
 
     # AGENTS.md governance rules
     agents_md = root / "AGENTS.md"
@@ -866,6 +906,7 @@ def audit_archive_names(names: list[str]) -> list[str]:
         ".cursor-plugin/plugin.json",
         ".cursor-plugin/marketplace.json",
         ".codex-plugin/plugin.json",
+        CODEX_MARKETPLACE,
         ".github/plugin/marketplace.json",
     }
     name_set = set(names)
@@ -875,6 +916,8 @@ def audit_archive_names(names: list[str]) -> list[str]:
     if not any(n.startswith("skills/") and n.endswith("/SKILL.md") for n in names):
         errors.append("Archive contains no skills/*/SKILL.md files")
     for n in names:
+        if n.startswith(".agents/") and n != CODEX_MARKETPLACE:
+            errors.append(f"Archive contains unexpected .agents entry: {n}")
         for bad in FORBIDDEN_ARCHIVE_PATTERNS:
             if bad in n or n.endswith(bad):
                 errors.append(f"Archive contains forbidden dev/secret path: {n}")
