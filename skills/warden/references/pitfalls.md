@@ -125,6 +125,11 @@ forgetting, or mishandling something. Keep entries short and tool-agnostic.
   required checks, push protection, signed commits, required reviews, alerts).
   Give the user a checklist; apply via the host CLI only if authenticated and
   approved.
+- **No continuous host-side security posture monitoring on public repos.** For
+  public or open-source repositories (or when going public), add or propose a
+  scheduled host-level supply-chain posture audit alongside code-level checks.
+  Do not force it onto private repositories by default where it adds noise or
+  requires unavailable host features.
 
 ## Architecture and code
 

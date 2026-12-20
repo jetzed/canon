@@ -9,6 +9,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Pitfall in `skills/warden/references/pitfalls.md` covering continuous host-side
+  supply-chain posture monitoring for public repositories.
 - Native Codex marketplace for `canon@jetzed-canon`, with root-source validation and archive checks.
 - Weekly upstream content checks for all vendored schemas and the Codex manifest definition,
   also available via `make schema-freshness`.
