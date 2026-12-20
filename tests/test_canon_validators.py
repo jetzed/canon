@@ -364,6 +364,7 @@ def test_svg_and_release_tag_error_branches(tmp_path: Path) -> None:
         verify_release_tag(repo, "0.1.0")
     with pytest.raises(ValueError, match="valid SemVer"):
         verify_release_tag(repo, "vnot-semver")
+    (repo / "CHANGELOG.md").write_text("# Changelog\n\n## [Unreleased]\n", encoding="utf-8")
     with pytest.raises(ValueError, match=r"missing dated section"):
         verify_release_tag(repo, "v0.1.0")
 
