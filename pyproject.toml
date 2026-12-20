@@ -33,7 +33,7 @@ dev = [
   "ruff==0.17.6",
   "rumdl==0.3.11",
   "skills-ref @ git+https://github.com/agentskills/agentskills@83021e2be457a9b6679148719c1f6074f0ad975e#subdirectory=skills-ref",
-  "types-PyYAML==6.0.12.20261122",
+  "types-PyYAML==6.0.12.20261206",
   "types-defusedxml==0.7.0.20260504",
   "types-jsonschema==4.26.0.20261006",
   "zizmor==1.33.1",
