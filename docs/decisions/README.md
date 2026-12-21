@@ -24,3 +24,4 @@
 - [0006: Non-Applicable Runtime, Container, and Infrastructure Surfaces](0006-non-applicable-infrastructure-surfaces.md)
 - [0007: Native Codex Marketplace for the Root Plugin](0007-codex-root-marketplace.md)
 - [0008: Detect upstream schema changes independently of link checks](0008-schema-freshness.md)
+- [0009: Enable OpenSSF Scorecard on the Public Repository](0009-openssf-scorecard.md)
