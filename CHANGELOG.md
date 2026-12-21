@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- OpenSSF Scorecard workflow (`.github/workflows/scorecard.yml`) for continuous
+  host-side supply-chain posture monitoring on the public repository (ADR-0009).
+
 ## [0.1.0] - 2026-12-21
 
 ### Added
